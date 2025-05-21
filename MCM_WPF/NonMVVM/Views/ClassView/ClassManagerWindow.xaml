@@ -1,0 +1,73 @@
+﻿<Window x:Class="MCM_WPF.NonMVVM.Views.ClassManagerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="ClassManagerWindow" Height="650" Width="900">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Title Bar -->
+        <TextBlock Text="📚 Class Manager" FontSize="24" FontWeight="Bold" Margin="0 0 0 10" />
+
+        <!-- Class DataGrid -->
+        <DataGrid x:Name="ClassDataGrid"
+                  Grid.Row="1"
+                  AutoGenerateColumns="False"
+                  CanUserAddRows="False"
+                  IsReadOnly="True"
+                  Margin="0 10 0 10"
+                  SelectionMode="Single"
+                  HeadersVisibility="Column"
+                  RowBackground="White"
+                  AlternatingRowBackground="#f0f0f0"
+                  SelectionChanged="ClassDataGrid_SelectionChanged">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="*"/>
+                <DataGridTextColumn Header="Teacher" Binding="{Binding Teacher.Name}" Width="*"/>
+                <DataGridTextColumn Header="Cost per Hour" Binding="{Binding CostPerHour}" Width="*"/>
+                <DataGridTextColumn Header="Description" Binding="{Binding Description}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- ClassDay DataGrid -->
+        <!-- Button Bar -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,0,30">
+            <Button Content="Add Class" x:Name="btnAdd" Width="80" Margin="0 0 10 0" Style="{StaticResource PrimaryButtonStyle}" Click="btnAdd_Click"/>
+            <Button Content="Edit" x:Name="btnEdit" Width="80" Margin="0 0 10 0" Style="{StaticResource SecondaryButtonStyle}" Click="btnEdit_Click"/>
+            <Button Content="Delete" x:Name="btnDelete" Width="80" Style="{StaticResource SecondaryButtonStyle}" Click="btnDelete_Click"/>
+        </StackPanel>
+        <Border Grid.Row="3" CornerRadius="8" BorderBrush="#DDD" BorderThickness="1" Padding="10">
+            <StackPanel>
+                <TextBlock Text="📅 Class Schedule" x:Name="lblSchedule" FontSize="16" FontWeight="SemiBold" Margin="0 0 0 8"/>
+                <DataGrid x:Name="ClassDayDataGrid"
+                          AutoGenerateColumns="False"
+                          IsReadOnly="True"
+                          HeadersVisibility="Column"
+                          RowBackground="White"
+                          AlternatingRowBackground="#f0f0f0"
+                          Height="160">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Day" Binding="{Binding DayOfWeek}" Width="*"/>
+                        <DataGridTextColumn Header="Start Time" Binding="{Binding StartTime}" Width="*"/>
+                        <DataGridTextColumn Header="End Time" Binding="{Binding EndTime}" Width="*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </StackPanel>
+        </Border>
+
+
+        <!-- Button Bar -->
+        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+            <Button Content="Add Class Day" x:Name="btnAddClassDays" Width="90" Margin="0 0 10 0" Style="{StaticResource PrimaryButtonStyle}" Click="btnAddClassDays_Click"/>
+            <Button Content="Delete" x:Name="btnDeleteClassDays" Width="80" Style="{StaticResource SecondaryButtonStyle}" Click="btnDeleteClassDays_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
